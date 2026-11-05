@@ -41,7 +41,7 @@ public class KafkaConsumerConfig extends AbstractConfig {
     @Override
     public String toString() {
         return "KafkaConsumerConfig(" +
-                "config=" + this.config +
+                "config=" + this.hideSecrets(KafkaConfig.KAFKA_SENSITIVE_CONFIG_KEYS) +
                 ")";
     }
 }

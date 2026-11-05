@@ -61,6 +61,12 @@ public class HttpConfig extends AbstractConfig {
     /** Comma separated list of named groups enabled for SSL connections */
     public static final String HTTP_SERVER_SSL_NAMED_GROUPS = HTTP_CONFIG_PREFIX + "ssl.named.groups";
 
+    /** Sensitive HTTP config keys for inline PEM values */
+    static final Set<String> HTTP_SENSITIVE_CONFIG_KEYS = Set.of(
+            "ssl.key",
+            "ssl.certificate"
+    );
+
     /** HTTP consumer timeouts */
     public static final String HTTP_CONSUMER_TIMEOUT = HTTP_CONFIG_PREFIX + "timeoutSeconds";
     /** Enable consumer part of the bridge */
@@ -276,7 +282,7 @@ public class HttpConfig extends AbstractConfig {
     @Override
     public String toString() {
         return "HttpConfig(" +
-                "config=" + this.config +
+                "config=" + this.hideSecrets(HTTP_SENSITIVE_CONFIG_KEYS) +
                 ")";
     }
 }

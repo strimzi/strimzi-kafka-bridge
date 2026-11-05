@@ -41,7 +41,7 @@ public class KafkaAdminConfig extends AbstractConfig {
     @Override
     public String toString() {
         return "KafkaAdminConfig(" +
-                "config=" + this.config +
+                "config=" + this.hideSecrets(KafkaConfig.KAFKA_SENSITIVE_CONFIG_KEYS) +
                 ")";
     }
 }

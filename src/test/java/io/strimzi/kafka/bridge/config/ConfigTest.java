@@ -79,6 +79,171 @@ public class ConfigTest {
     }
 
     @Test
+    public void testHideSecretsKafkaConfig() {
+        String pemKey = "FAKE-PEM-PRIVATE-KEY";
+        String certChain = "FAKE-PEM-CERT-CHAIN";
+        String truststoreCert = "FAKE-PEM-TRUSTSTORE-CERT";
+        String jaasConfig = "PlainLoginModule required username=\"alice\" password=\"secret\";";
+        String oauthSecret = "FAKE-OAUTH-SECRET";
+        String passphrase = "FAKE-PASSPHRASE";
+
+        Map<String, Object> map = Map.of(
+                "kafka.ssl.keystore.key", pemKey,
+                "kafka.ssl.keystore.certificate.chain", certChain,
+                "kafka.ssl.truststore.certificates", truststoreCert,
+                "kafka.sasl.jaas.config", jaasConfig,
+                "kafka.sasl.oauthbearer.client.credentials.client.secret", oauthSecret,
+                "kafka.sasl.oauthbearer.assertion.private.key.passphrase", passphrase
+        );
+
+        String out = BridgeConfig.fromMap(map).getKafkaConfig().toString();
+
+        assertThat(out, not(containsString(pemKey)));
+        assertThat(out, not(containsString(certChain)));
+        assertThat(out, not(containsString(truststoreCert)));
+        assertThat(out, not(containsString(jaasConfig)));
+        assertThat(out, not(containsString(oauthSecret)));
+        assertThat(out, not(containsString(passphrase)));
+
+        assertThat(out, containsString("ssl.keystore.key=[hidden]"));
+        assertThat(out, containsString("ssl.keystore.certificate.chain=[hidden]"));
+        assertThat(out, containsString("ssl.truststore.certificates=[hidden]"));
+        assertThat(out, containsString("sasl.jaas.config=[hidden]"));
+        assertThat(out, containsString("sasl.oauthbearer.client.credentials.client.secret=[hidden]"));
+        assertThat(out, containsString("sasl.oauthbearer.assertion.private.key.passphrase=[hidden]"));
+    }
+
+    @Test
+    public void testHideSecretsKafkaConsumerConfig() {
+        String keystorePassword = "FAKE-KEYSTORE-PASSWORD-CONSUMER";
+        String pemKey = "FAKE-PEM-KEY-CONSUMER";
+        String jaasConfig = "PlainLoginModule required username=\"consumer\" password=\"secret\";";
+        String oauthSecret = "FAKE-OAUTH-SECRET-CONSUMER";
+
+        Map<String, Object> map = Map.of(
+                "kafka.consumer.ssl.keystore.password", keystorePassword,
+                "kafka.consumer.ssl.keystore.key", pemKey,
+                "kafka.consumer.sasl.jaas.config", jaasConfig,
+                "kafka.consumer.sasl.oauthbearer.client.credentials.client.secret", oauthSecret
+        );
+
+        String out = BridgeConfig.fromMap(map).getKafkaConfig().getConsumerConfig().toString();
+
+        assertThat(out, not(containsString(keystorePassword)));
+        assertThat(out, not(containsString(pemKey)));
+        assertThat(out, not(containsString(jaasConfig)));
+        assertThat(out, not(containsString(oauthSecret)));
+
+        assertThat(out, containsString("ssl.keystore.password=[hidden]"));
+        assertThat(out, containsString("ssl.keystore.key=[hidden]"));
+        assertThat(out, containsString("sasl.jaas.config=[hidden]"));
+        assertThat(out, containsString("sasl.oauthbearer.client.credentials.client.secret=[hidden]"));
+    }
+
+    @Test
+    public void testHideSecretsKafkaProducerConfig() {
+        String keystorePassword = "FAKE-KEYSTORE-PASSWORD-PRODUCER";
+        String pemKey = "FAKE-PEM-KEY-PRODUCER";
+        String jaasConfig = "PlainLoginModule required username=\"producer\" password=\"secret\";";
+        String oauthSecret = "FAKE-OAUTH-SECRET-PRODUCER";
+
+        Map<String, Object> map = Map.of(
+                "kafka.producer.ssl.keystore.password", keystorePassword,
+                "kafka.producer.ssl.keystore.key", pemKey,
+                "kafka.producer.sasl.jaas.config", jaasConfig,
+                "kafka.producer.sasl.oauthbearer.client.credentials.client.secret", oauthSecret
+        );
+
+        String out = BridgeConfig.fromMap(map).getKafkaConfig().getProducerConfig().toString();
+
+        assertThat(out, not(containsString(keystorePassword)));
+        assertThat(out, not(containsString(pemKey)));
+        assertThat(out, not(containsString(jaasConfig)));
+        assertThat(out, not(containsString(oauthSecret)));
+
+        assertThat(out, containsString("ssl.keystore.password=[hidden]"));
+        assertThat(out, containsString("ssl.keystore.key=[hidden]"));
+        assertThat(out, containsString("sasl.jaas.config=[hidden]"));
+        assertThat(out, containsString("sasl.oauthbearer.client.credentials.client.secret=[hidden]"));
+    }
+
+    @Test
+    public void testHideSecretsKafkaAdminConfig() {
+        String keystorePassword = "FAKE-KEYSTORE-PASSWORD-ADMIN";
+        String pemKey = "FAKE-PEM-KEY-ADMIN";
+        String jaasConfig = "PlainLoginModule required username=\"admin\" password=\"secret\";";
+        String oauthSecret = "FAKE-OAUTH-SECRET-ADMIN";
+
+        Map<String, Object> map = Map.of(
+                "kafka.admin.ssl.keystore.password", keystorePassword,
+                "kafka.admin.ssl.keystore.key", pemKey,
+                "kafka.admin.sasl.jaas.config", jaasConfig,
+                "kafka.admin.sasl.oauthbearer.client.credentials.client.secret", oauthSecret
+        );
+
+        String out = BridgeConfig.fromMap(map).getKafkaConfig().getAdminConfig().toString();
+
+        assertThat(out, not(containsString(keystorePassword)));
+        assertThat(out, not(containsString(pemKey)));
+        assertThat(out, not(containsString(jaasConfig)));
+        assertThat(out, not(containsString(oauthSecret)));
+
+        assertThat(out, containsString("ssl.keystore.password=[hidden]"));
+        assertThat(out, containsString("ssl.keystore.key=[hidden]"));
+        assertThat(out, containsString("sasl.jaas.config=[hidden]"));
+        assertThat(out, containsString("sasl.oauthbearer.client.credentials.client.secret=[hidden]"));
+    }
+
+    @Test
+    public void testHideSecretsHttpConfig() {
+        String pemKey = "FAKE-HTTP-SERVER-PEM-KEY";
+        String pemCert = "FAKE-HTTP-SERVER-PEM-CERT";
+
+        Map<String, Object> map = Map.of(
+                "http.ssl.enable", "true",
+                "http.ssl.key", pemKey,
+                "http.ssl.certificate", pemCert
+        );
+
+        String out = BridgeConfig.fromMap(map).getHttpConfig().toString();
+
+        assertThat(out, not(containsString(pemKey)));
+        assertThat(out, not(containsString(pemCert)));
+
+        assertThat(out, containsString("http.ssl.key=[hidden]"));
+        assertThat(out, containsString("http.ssl.certificate=[hidden]"));
+    }
+
+    @Test
+    public void testNonSensitiveKeysNotHidden() {
+        Map<String, Object> map = Map.of(
+                "kafka.bootstrap.servers", "localhost:9092",
+                "kafka.ssl.truststore.type", "PEM",
+                "kafka.ssl.keystore.type", "PEM",
+                "kafka.consumer.auto.offset.reset", "earliest",
+                "kafka.producer.acks", "1",
+                "http.port", "8080",
+                "http.ssl.enable", "true",
+                "http.ssl.key.location", "/opt/strimzi/certs/tls.key",
+                "http.ssl.certificate.location", "/opt/strimzi/certs/tls.crt"
+        );
+
+        BridgeConfig bridgeConfig = BridgeConfig.fromMap(map);
+        String kafkaOut = bridgeConfig.getKafkaConfig().toString();
+        String httpOut  = bridgeConfig.getHttpConfig().toString();
+
+        assertThat(kafkaOut, containsString("bootstrap.servers=localhost:9092"));
+        assertThat(kafkaOut, containsString("ssl.truststore.type=PEM"));
+        assertThat(kafkaOut, containsString("ssl.keystore.type=PEM"));
+        assertThat(kafkaOut, containsString("auto.offset.reset=earliest"));
+        assertThat(kafkaOut, containsString("acks=1"));
+
+        assertThat(httpOut, containsString("http.ssl.key.location=/opt/strimzi/certs/tls.key"));
+        assertThat(httpOut, containsString("http.ssl.certificate.location=/opt/strimzi/certs/tls.crt"));
+        assertThat(httpOut, not(containsString("[hidden]")));
+    }
+
+    @Test
     public void testHttpDefaults() {
         BridgeConfig bridgeConfig = BridgeConfig.fromMap(Map.of());
 
