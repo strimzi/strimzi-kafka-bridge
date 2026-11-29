@@ -63,6 +63,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.stream.Collectors;
 
 import static io.netty.handler.codec.http.HttpHeaderNames.ACCEPT;
@@ -216,7 +217,14 @@ public class HttpBridge extends AbstractVerticle {
                 .toList()
                 .forEach(deleteSinkEndpoint -> {
                     LOGGER.warn("Deleting consumer {} after inactivity timeout ({}s).", deleteSinkEndpoint.consumerInstanceId(), this.bridgeConfig.getHttpConfig().getConsumerTimeout());
-                    deleteSinkEndpoint.close();
+                    // offload the blocking KafkaConsumer.close() to the async executor so the event loop is not blocked
+                    try {
+                        this.asyncExecutor.execute(deleteSinkEndpoint::close);
+                    } catch (RejectedExecutionException e) {
+                        // the executor queue fis full, so leaving the stale consumer in place, it will be retried on the next check
+                        LOGGER.warn("Executor rejected stale-consumer cleanup for {}, will retry on the next check", deleteSinkEndpoint.consumerInstanceId(), e);
+                        HttpBridgeExecutor.incrementRejectedTasks();
+                    }
                 });
     }
 
