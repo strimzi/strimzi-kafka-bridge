@@ -755,7 +755,7 @@ public class HttpSinkBridgeEndpoint<K, V> extends HttpBridgeEndpoint {
      * @return formatted request URI
      */
     private String formatRequestUri(String scheme, String host, String path) {
-        if (!host.matches(hostPortPattern.pattern())) {
+        if (!hostPortPattern.matcher(host).matches()) {
             int port;
             if (scheme.equals("http")) {
                 port = 80;
