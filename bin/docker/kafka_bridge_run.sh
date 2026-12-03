@@ -17,7 +17,9 @@ tee /tmp/kafka-bridge.properties < "$STRIMZI_HOME/custom-config/application.prop
   -e 's/ssl.keystore.certificate.chain=.*/ssl.keystore.certificate.chain=[hidden]/g' \
   -e 's/ssl.truststore.certificates=.*/ssl.truststore.certificates=[hidden]/g' \
   -e 's/sasl.oauthbearer.client.credentials.client.secret=.*/sasl.oauthbearer.client.credentials.client.secret=[hidden]/g' \
-  -e 's/sasl.oauthbearer.assertion.private.key.passphrase=.*/sasl.oauthbearer.assertion.private.key.passphrase=[hidden]/g'
+  -e 's/sasl.oauthbearer.assertion.private.key.passphrase=.*/sasl.oauthbearer.assertion.private.key.passphrase=[hidden]/g' \
+  -e 's/http.ssl.key=.*/http.ssl.key=[hidden]/g' \
+  -e 's/http.ssl.certificate=.*/http.ssl.certificate=[hidden]/g'
 echo ""
 
 # Configure logging for Kubernetes deployments
