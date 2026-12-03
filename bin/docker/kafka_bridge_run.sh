@@ -10,7 +10,14 @@ MYPATH="$(dirname "$0")"
 
 # Generate and print the bridge config file
 echo "Kafka Bridge configuration:"
-tee /tmp/kafka-bridge.properties < "$STRIMZI_HOME/custom-config/application.properties" | sed -e 's/sasl.jaas.config=.*/sasl.jaas.config=[hidden]/g' -e 's/password=.*/password=[hidden]/g'
+tee /tmp/kafka-bridge.properties < "$STRIMZI_HOME/custom-config/application.properties" | sed \
+  -e 's/password=.*/password=[hidden]/g' \
+  -e 's/sasl.jaas.config=.*/sasl.jaas.config=[hidden]/g' \
+  -e 's/ssl.keystore.key=.*/ssl.keystore.key=[hidden]/g' \
+  -e 's/ssl.keystore.certificate.chain=.*/ssl.keystore.certificate.chain=[hidden]/g' \
+  -e 's/ssl.truststore.certificates=.*/ssl.truststore.certificates=[hidden]/g' \
+  -e 's/sasl.oauthbearer.client.credentials.client.secret=.*/sasl.oauthbearer.client.credentials.client.secret=[hidden]/g' \
+  -e 's/sasl.oauthbearer.assertion.private.key.passphrase=.*/sasl.oauthbearer.assertion.private.key.passphrase=[hidden]/g'
 echo ""
 
 # Configure logging for Kubernetes deployments
