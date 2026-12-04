@@ -56,7 +56,7 @@ fi
 
 # Disable FIPS if needed
 if [ "$FIPS_MODE" = "disabled" ]; then
-    export JAVA_OPTS="${JAVA_OPTS} -Dcom.redhat.fips=false"
+    export JAVA_OPTS="${JAVA_OPTS} -Dredhat.crypto-policies=false"
 fi
 
 # starting Kafka Bridge with final configuration
