@@ -208,7 +208,7 @@ public class HttpConfig extends AbstractConfig {
      * @return SSL cipher suites
      */
     public Set<String> getHttpServerSslCipherSuites() {
-        String cipherSuites = (String) this.config.getOrDefault(HTTP_SERVER_SSL_ENABLED_CIPHER_SUITES, null);
+        String cipherSuites = (String) this.config.get(HTTP_SERVER_SSL_ENABLED_CIPHER_SUITES);
         if (cipherSuites != null) {
             return Arrays.stream(cipherSuites.split(",")).collect(Collectors.toSet());
         } else {
@@ -222,7 +222,7 @@ public class HttpConfig extends AbstractConfig {
      * @return path to the SSL certificate
      */
     public String getHttpServerSslCertificateLocation() {
-        return (String) this.config.getOrDefault(HTTP_SERVER_SSL_CERTIFICATE_LOCATION, null);
+        return (String) this.config.get(HTTP_SERVER_SSL_CERTIFICATE_LOCATION);
     }
 
     /**
@@ -231,7 +231,7 @@ public class HttpConfig extends AbstractConfig {
      * @return path to the SSL private key
      */
     public String getHttpServerSslKeyLocation() {
-        return (String) this.config.getOrDefault(HTTP_SERVER_SSL_KEY_LOCATION, null);
+        return (String) this.config.get(HTTP_SERVER_SSL_KEY_LOCATION);
     }
 
     /**
@@ -240,7 +240,7 @@ public class HttpConfig extends AbstractConfig {
      * @return SSL certificate
      */
     public String getHttpServerSslCertificate() {
-        return (String) this.config.getOrDefault(HTTP_SERVER_SSL_CERTIFICATE, null);
+        return (String) this.config.get(HTTP_SERVER_SSL_CERTIFICATE);
     }
 
     /**
@@ -249,7 +249,7 @@ public class HttpConfig extends AbstractConfig {
      * @return SSL private key
      */
     public String getHttpServerSslKey() {
-        return (String) this.config.getOrDefault(HTTP_SERVER_SSL_KEY, null);
+        return (String) this.config.get(HTTP_SERVER_SSL_KEY);
     }
 
     /**
@@ -258,7 +258,7 @@ public class HttpConfig extends AbstractConfig {
      * @return list of SSL named groups
      */
     public List<String> getHttpServerSslNamedGroups() {
-        String namedGroups = (String) this.config.getOrDefault(HTTP_SERVER_SSL_NAMED_GROUPS, null);
+        String namedGroups = (String) this.config.get(HTTP_SERVER_SSL_NAMED_GROUPS);
         if (namedGroups != null) {
             return Arrays.stream(namedGroups.split(",")).toList();
         } else {
