@@ -2,7 +2,7 @@
 
 ## 1.4.0
 
-* _Nothing here yet, but we will surely develop something new pretty soon_
+* Dependency updates (Vert.x 5.2.4, Netty 4.2.22.Final)
 
 ## 1.3.0
 
