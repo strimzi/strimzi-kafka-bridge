@@ -59,5 +59,8 @@ if [ "$FIPS_MODE" = "disabled" ]; then
     export JAVA_OPTS="${JAVA_OPTS} -Dredhat.crypto-policies=false"
 fi
 
+# Enable native access for unnamed modules to avoid warnings about restricted methods when compressions such as zstd are used
+export JAVA_OPTS="${JAVA_OPTS} --enable-native-access=ALL-UNNAMED"
+
 # starting Kafka Bridge with final configuration
 exec /usr/bin/tini -s -w -e 143 -- "${MYPATH}"/../kafka_bridge_run.sh --config-file=/tmp/kafka-bridge.properties "$@"
